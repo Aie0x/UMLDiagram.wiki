@@ -1,6 +1,6 @@
 # Représentation du diagram UML
 
-``mermaid
+`mermaid
 ---
 title: Animal example
 ---
@@ -27,4 +27,4 @@ classDiagram
         +bool is_wild
         +run()
     }
-``
+`
