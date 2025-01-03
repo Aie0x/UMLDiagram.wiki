@@ -1,0 +1,1 @@
+Détail du diagram de classe UML
