@@ -2,26 +2,30 @@
 
 ```mermaid
 classDiagram
-    note "From Duck till Zebra"
-    Animal <|-- Duck
-    note for Duck "can fly\ncan swim\ncan dive\ncan help in debugging"
-    Animal <|-- Fish
-    Animal <|-- Zebra
-    Animal : +int age
-    Animal : +String gender
-    Animal: +isMammal()
-    Animal: +mate()
-    class Duck{
-        +String beakColor
-        +swim()
-        +quack()
+    Brasserie "1" <|-- "0..*" Fournisseur :Livre
+    Brasserie "1..*" --|> "1..*"StyleBiere :Brasse
+    Brasserie "1..*" --|> "0..*" Vendeur :Vends
+    StyleBiere "1" o-- "1..*" Biere
+    Brasserie : +String nomBrasserie
+    Brasserie : +int anneeDeCreation
+    Brasserie: +estOuvert()
+    class Fournisseur{
+      +String nomFournisseur
+      +qteProduitsLivres()
     }
-    class Fish{
-        -int sizeInFeet
-        -canEat()
+    class StyleBiere{
+      +String nomStyle
+      +nbreFabriquee()
     }
-    class Zebra{
-        +bool is_wild
-        +run()
+    class Vendeur{
+      +String nomVendeur
+      +bool offreGratuite
+      +nbreDeProduitCommande()
+    }
+    class Biere{
+      +String nomBiere
+      +int prixDeVente
+      +int ABV
+      +produire()
     }
 ```
